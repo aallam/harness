@@ -1,0 +1,19 @@
+services:
+  searxng:
+    image: docker.io/searxng/searxng:latest
+    container_name: searxng-opencode
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8888:8080"
+    volumes:
+      - type: bind
+        source: ${HOME}/.config/searxng-opencode
+        target: /etc/searxng
+        bind:
+          create_host_path: false
+      - cache:/var/cache/searxng
+
+volumes:
+  cache:
+    name: searxng-opencode-cache
+    external: true
